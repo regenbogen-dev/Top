@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regenbogen-Lab – iOS App Developer</title>
+  <meta name="description" content="Regenbogen-Lab は iOS アプリの開発をしています。日常生活をより便利・楽しくするアプリを制作しています。/ Regenbogen-Lab develops iOS apps that enrich everyday life.">
+  <style>
+    /* ── Design Tokens ───────────────────────────────────────────── */
+    :root {
+      --primary:        #0071E3;
+      --primary-light:  #40A9FF;
+      --accent:         #5856D6;
+      --bg:             #F5F5F7;
+      --surface:        #FFFFFF;
+      --text:           #1D1D1F;
+      --text-sub:       #6E6E73;
+      --border:         #D2D2D7;
+      --radius:         18px;
+      --shadow:         0 4px 24px rgba(0,0,0,.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:      #000000;
+        --surface: #1C1C1E;
+        --text:    #F5F5F7;
+        --text-sub:#98989D;
+        --border:  #38383A;
+        --shadow:  0 4px 24px rgba(0,0,0,.5);
+      }
+    }
+
+    /* ── Reset ──────────────────────────────────────────────────── */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue',
+                   'Hiragino Sans', 'Noto Sans JP', 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+    img { display:block; max-width:100%; }
+    a   { color:var(--primary); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+
+    /* ── Utility ────────────────────────────────────────────────── */
+    .container { max-width:760px; margin:0 auto; padding:0 24px; }
+    .lang-en .ja { display:none; }
+    .lang-ja .en { display:none; }
+
+    /* ── Language Toggle ─────────────────────────────────────────── */
+    .lang-bar {
+      position: sticky; top:0; z-index:100;
+      background: rgba(245,245,247,.85);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    @media (prefers-color-scheme: dark) {
+      .lang-bar { background: rgba(28,28,30,.85); }
+    }
+    .lang-bar-inner {
+      display: flex; align-items:center; justify-content:flex-end;
+      height:44px;
+    }
+    .lang-switch {
+      display:flex; gap:4px;
+      background: var(--border);
+      border-radius:8px; padding:3px;
+    }
+    .lang-switch button {
+      border:none; cursor:pointer;
+      background:transparent; color:var(--text-sub);
+      font-size:.8rem; font-weight:600; letter-spacing:.04em;
+      padding:3px 12px; border-radius:6px;
+      transition: all .2s;
+    }
+    .lang-switch button.active {
+      background: var(--surface); color:var(--text);
+      box-shadow: 0 1px 4px rgba(0,0,0,.15);
+    }
+
+    /* ── Hero ───────────────────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, #0F2027, #203A43, #2C5364);
+      color: #fff;
+      padding: 80px 24px 64px;
+      text-align: center;
+    }
+    .logo-mark {
+      width:88px; height:88px;
+      background: linear-gradient(135deg, var(--primary-light), var(--accent));
+      border-radius:20px;
+      display:flex; align-items:center; justify-content:center;
+      margin:0 auto 24px;
+      font-size:44px;
+      box-shadow: 0 8px 32px rgba(0,113,227,.45);
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight:800; letter-spacing:-.02em;
+      margin-bottom:12px;
+    }
+    .hero .tagline {
+      font-size: clamp(1rem, 3vw, 1.15rem);
+      opacity:.82; max-width:500px; margin:0 auto;
+    }
+
+    /* ── Section shared ─────────────────────────────────────────── */
+    section { padding:56px 0; }
+    section + section { border-top:1px solid var(--border); }
+    .section-title {
+      font-size:1.6rem; font-weight:700;
+      margin-bottom:28px; letter-spacing:-.01em;
+    }
+
+    /* ── About ──────────────────────────────────────────────────── */
+    .about-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+      gap:20px;
+    }
+    .about-card {
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:28px 24px;
+      box-shadow:var(--shadow);
+    }
+    .about-card .icon { font-size:2rem; margin-bottom:12px; }
+    .about-card h3 {
+      font-size:1.05rem; font-weight:700; margin-bottom:8px;
+    }
+    .about-card p { font-size:.9rem; color:var(--text-sub); }
+
+    /* ── Apps ───────────────────────────────────────────────────── */
+    .app-list { display:flex; flex-direction:column; gap:20px; }
+    .app-card {
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:28px 24px;
+      box-shadow:var(--shadow);
+      display:flex; gap:20px; align-items:flex-start;
+    }
+    .app-icon {
+      width:64px; height:64px; min-width:64px;
+      border-radius:14px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:32px;
+    }
+    .app-icon.green {
+      background:linear-gradient(135deg, #34C759, #30D158);
+    }
+    .app-icon.purple {
+      background:linear-gradient(135deg, #5856D6, #7B61FF);
+    }
+    .app-icon.upcoming {
+      background:linear-gradient(135deg, #636366, #48484A);
+    }
+    .app-info h3 { font-size:1.15rem; font-weight:700; margin-bottom:6px; }
+    .app-info p  { font-size:.9rem; color:var(--text-sub); }
+    .badge {
+      display:inline-block;
+      font-size:.7rem; font-weight:700; letter-spacing:.04em;
+      padding:2px 10px; border-radius:20px;
+      margin-left:8px; vertical-align:middle;
+    }
+    .badge-live { background:#34C759; color:#fff; }
+    .badge-soon { background:#636366; color:#fff; }
+    .app-store-btn {
+      display:inline-flex; align-items:center; gap:6px;
+      margin-top:12px;
+      background:var(--text);
+      color:var(--bg) !important;
+      font-size:.82rem; font-weight:700;
+      padding:7px 16px; border-radius:40px;
+      text-decoration:none;
+      transition: opacity .2s;
+    }
+    .app-store-btn:hover { opacity:.75; text-decoration:none; }
+    @media (prefers-color-scheme: dark) {
+      .app-store-btn { background:#fff; color:#000 !important; }
+    }
+
+    /* ── Contact ────────────────────────────────────────────────── */
+    .contact-card {
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:36px 32px;
+      box-shadow:var(--shadow);
+      text-align:center;
+    }
+    .contact-card p { font-size:.95rem; color:var(--text-sub); margin-bottom:20px; }
+    .contact-email {
+      display:inline-flex; align-items:center; gap:8px;
+      background:var(--bg);
+      border:1px solid var(--border);
+      border-radius:40px;
+      padding:10px 24px;
+      font-size:1rem; font-weight:600;
+      color:var(--primary);
+    }
+
+    /* ── Footer ─────────────────────────────────────────────────── */
+    footer {
+      border-top:1px solid var(--border);
+      padding:32px 24px;
+      text-align:center;
+      font-size:.82rem;
+      color:var(--text-sub);
+    }
+    footer a { color:var(--text-sub); }
+    footer a:hover { color:var(--primary); }
+
+    /* ── Responsive ─────────────────────────────────────────────── */
+    @media (max-width:520px) {
+      .app-card { flex-direction:column; }
+    }
+  </style>
+</head>
+<body class="lang-ja">
+
+  <!-- Language Toggle -->
+  <div class="lang-bar">
+    <div class="container lang-bar-inner">
+      <div class="lang-switch">
+        <button id="btn-ja" class="active" onclick="setLang('ja')">日本語</button>
+        <button id="btn-en"               onclick="setLang('en')">English</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="logo-mark">🌈</div>
+    <h1>Regenbogen-Lab</h1>
+    <p class="tagline">
+      <span class="ja">iOS アプリ 開発</span>
+      <span class="en">iOS App Development</span>
+    </p>
+  </div>
+
+  <!-- About -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">
+        <span class="ja">私たちについて</span>
+        <span class="en">About</span>
+      </h2>
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="icon">🛠</div>
+          <h3>
+            <span class="ja">アプリ開発</span>
+            <span class="en">App Development</span>
+          </h3>
+          <p>
+            <span class="ja">Regenbogen-Lab は日本を拠点とするiOS アプリ開発を行っています。シンプルで実用的なアプリの設計・開発・公開を手がけています。</span>
+            <span class="en">Regenbogen-Lab is a Japan-based iOS app developer. We design, develop, and publish simple yet practical apps.</span>
+          </p>
+        </div>
+        <div class="about-card">
+          <div class="icon">🍎</div>
+          <h3>
+            <span class="ja">Apple Platform 向け</span>
+            <span class="en">Apple Platform</span>
+          </h3>
+          <p>
+            <span class="ja">iPhone を中心としたアプリを開発しています。Swift / SwiftUI を用いたネイティブ実装にこだわっています。</span>
+            <span class="en">Focusing on iPhone apps. Committed to native Swift / SwiftUI implementations for the best user experience.</span>
+          </p>
+        </div>
+        <div class="about-card">
+          <div class="icon">🌏</div>
+          <h3>
+            <span class="ja">多言語対応</span>
+            <span class="en">Multilingual</span>
+          </h3>
+          <p>
+            <span class="ja">日本語と英語に対応したアプリを提供し、国内外のユーザーへ届けることを目指しています。</span>
+            <span class="en">All apps support both Japanese and English, reaching users in Japan and worldwide.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Apps -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">
+        <span class="ja">公開アプリ</span>
+        <span class="en">Our Apps</span>
+      </h2>
+      <div class="app-list">
+
+        <!-- AroNavi -->
+        <div class="app-card">
+          <div class="app-icon green">🧭</div>
+          <div class="app-info">
+            <h3>
+              アロナビ / AroNavi
+              <span class="badge badge-live">App Store</span>
+            </h3>
+            <p>
+              <span class="ja">散歩・お出かけをサポートするルート提案アプリ。Apple Watch 連携に対応し、手を離さずにナビゲーションを体験できます。</span>
+              <span class="en">A route-suggestion app for walks and outings. Supports Apple Watch so you can navigate hands-free.</span>
+            </p>
+            <a class="app-store-btn" href="https://apps.apple.com/" target="_blank" rel="noopener">
+              &#xf8ff; App Store
+            </a>
+          </div>
+        </div>
+
+        <!-- Scrappy -->
+        <div class="app-card">
+          <div class="app-icon purple">✂️</div>
+          <div class="app-info">
+            <h3>
+              Scrappy
+              <span class="badge badge-live">App Store</span>
+            </h3>
+            <p>
+              <span class="ja">テキスト・画像・URLを素早く収集・整理できるスクラップブックアプリ。必要な情報をいつでも手元に。</span>
+              <span class="en">A scrapbook app for quickly collecting and organizing text, images, and URLs. Keep the information you need at your fingertips.</span>
+            </p>
+            <a class="app-store-btn" href="https://apps.apple.com/" target="_blank" rel="noopener">
+              &#xf8ff; App Store
+            </a>
+          </div>
+        </div>
+
+        <!-- Coming soon -->
+        <div class="app-card">
+          <div class="app-icon upcoming">🔭</div>
+          <div class="app-info">
+            <h3>
+              <span class="ja">次回作 準備中</span>
+              <span class="en">Next App – Coming Soon</span>
+              <span class="badge badge-soon">
+                <span class="ja">準備中</span>
+                <span class="en">Soon</span>
+              </span>
+            </h3>
+            <p>
+              <span class="ja">新しいアプリを現在企画・開発中です。続報をお待ちください。</span>
+              <span class="en">A new app is currently in planning and development. Stay tuned for more details.</span>
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">
+        <span class="ja">お問い合わせ</span>
+        <span class="en">Contact</span>
+      </h2>
+      <div class="contact-card">
+        <p>
+          <span class="ja">アプリに関するご質問・ご意見はメールでお気軽にどうぞ。</span>
+          <span class="en">For any questions or feedback about our apps, please feel free to contact us.</span>
+        </p>
+        <a class="contact-email" href="mailto:info@regenbogen-lab.com">
+          ✉️ info@regenbogen-lab.com
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>
+        &copy; <span id="year"></span> Regenbogen-Lab. All rights reserved.
+      </p>
+      <p style="margin-top:8px;">
+        <a href="privacy.html">
+          <span class="ja">プライバシーポリシー</span>
+          <span class="en">Privacy Policy</span>
+        </a>
+        &nbsp;·&nbsp;
+        <a href="terms.html">
+          <span class="ja">利用規約</span>
+          <span class="en">Terms of Use</span>
+        </a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // ── Year ──────────────────────────────────────────────────────
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ── Language Switch ───────────────────────────────────────────
+    function setLang(lang) {
+      document.body.className = 'lang-' + lang;
+      document.documentElement.lang = lang;
+      document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      try { localStorage.setItem('rl_lang', lang); } catch(e) {}
+    }
+
+    // Restore saved preference (or detect browser language)
+    (function () {
+      var saved;
+      try { saved = localStorage.getItem('rl_lang'); } catch(e) {}
+      if (saved === 'en') { setLang('en'); return; }
+      if (!saved && navigator.language && !navigator.language.startsWith('ja')) {
+        setLang('en');
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>利用規約 / Terms of Use – Regenbogen-Lab</title>
+  <style>
+    :root {
+      --primary:    #0071E3;
+      --bg:         #F5F5F7;
+      --surface:    #FFFFFF;
+      --text:       #1D1D1F;
+      --text-sub:   #6E6E73;
+      --border:     #D2D2D7;
+      --radius:     18px;
+      --shadow:     0 4px 24px rgba(0,0,0,.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:      #000000;
+        --surface: #1C1C1E;
+        --text:    #F5F5F7;
+        --text-sub:#98989D;
+        --border:  #38383A;
+        --shadow:  0 4px 24px rgba(0,0,0,.5);
+      }
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue',
+                   'Hiragino Sans', 'Noto Sans JP', 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+    a { color:var(--primary); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .container { max-width:760px; margin:0 auto; padding:0 24px; }
+    .lang-en .ja { display:none; }
+    .lang-ja .en { display:none; }
+
+    /* Language bar */
+    .lang-bar {
+      position:sticky; top:0; z-index:100;
+      background: rgba(245,245,247,.85);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    @media (prefers-color-scheme: dark) {
+      .lang-bar { background: rgba(0,0,0,.85); }
+    }
+    .lang-bar-inner {
+      display:flex; align-items:center; justify-content:space-between;
+      height:44px;
+    }
+    .back-link { font-size:.82rem; color:var(--text-sub); }
+    .back-link:hover { color:var(--primary); text-decoration:none; }
+    .lang-switch {
+      display:flex; gap:4px;
+      background: var(--border);
+      border-radius:8px; padding:3px;
+    }
+    .lang-switch button {
+      border:none; cursor:pointer;
+      background:transparent; color:var(--text-sub);
+      font-size:.8rem; font-weight:600; letter-spacing:.04em;
+      padding:3px 12px; border-radius:6px;
+      transition: all .2s;
+    }
+    .lang-switch button.active {
+      background: var(--surface); color:var(--text);
+      box-shadow: 0 1px 4px rgba(0,0,0,.15);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0F2027, #203A43, #2C5364);
+      color:#fff; text-align:center;
+      padding:64px 24px 48px;
+    }
+    .hero h1 { font-size:clamp(1.6rem,5vw,2.4rem); font-weight:800; margin-bottom:8px; }
+    .hero .meta { font-size:.9rem; opacity:.75; }
+
+    /* Document body */
+    .doc { padding:48px 0 64px; }
+    .doc-card {
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:36px 32px;
+      box-shadow:var(--shadow);
+      margin-bottom:24px;
+    }
+    .doc-card h2 {
+      font-size:1.15rem; font-weight:700;
+      color:var(--primary);
+      margin-bottom:14px;
+      padding-bottom:10px;
+      border-bottom:1px solid var(--border);
+    }
+    .doc-card p { font-size:.92rem; color:var(--text-sub); margin-bottom:10px; }
+    .doc-card p:last-child { margin-bottom:0; }
+    .doc-card ul {
+      padding-left:20px; margin-top:6px; margin-bottom:10px;
+    }
+    .doc-card li { font-size:.92rem; color:var(--text-sub); margin-bottom:6px; }
+    .doc-card strong { color:var(--text); }
+
+    /* Footer */
+    footer {
+      border-top:1px solid var(--border);
+      padding:32px 24px; text-align:center;
+      font-size:.82rem; color:var(--text-sub);
+    }
+    footer a { color:var(--text-sub); }
+    footer a:hover { color:var(--primary); }
+
+    @media (max-width:520px) {
+      .doc-card { padding:24px 18px; }
+    }
+  </style>
+</head>
+<body class="lang-ja">
+
+  <!-- Language Bar -->
+  <div class="lang-bar">
+    <div class="container lang-bar-inner">
+      <a class="back-link" href="index.html">← <span class="ja">トップへ戻る</span><span class="en">Back to Top</span></a>
+      <div class="lang-switch">
+        <button id="btn-ja" class="active" onclick="setLang('ja')">日本語</button>
+        <button id="btn-en"               onclick="setLang('en')">English</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>
+      <span class="ja">利用規約</span>
+      <span class="en">Terms of Use</span>
+    </h1>
+    <p class="meta">
+      <span class="ja">最終更新日：2026年5月21日 ／ Regenbogen-Lab</span>
+      <span class="en">Last updated: May 21, 2026 ／ Regenbogen-Lab</span>
+    </p>
+  </div>
+
+  <!-- Document -->
+  <main class="doc">
+    <div class="container">
+
+      <!-- 1. はじめに -->
+      <div class="doc-card">
+        <h2>
+          <span class="ja">1. はじめに</span>
+          <span class="en">1. Introduction</span>
+        </h2>
+        <p>
+          <span class="ja">本利用規約（以下「本規約」）は、Regenbogen-Lab（以下「当開発者」）が提供する iOS アプリ（以下「本アプリ」）の利用条件を定めるものです。本アプリをダウンロードまたは使用した時点で、本規約に同意したものとみなします。</span>
+          <span class="en">These Terms of Use ("Terms") govern your use of the iOS apps ("App") provided by Regenbogen-Lab ("Developer"). By downloading or using the App, you agree to these Terms.</span>
+        </p>
+      </div>
+
+      <!-- 2. 利用許諾 -->
+      <div class="doc-card">
+        <h2>
+          <span class="ja">2. 利用許諾</span>
+          <span class="en">2. License</span>
+        </h2>
+        <p>
+          <span class="ja">当開発者は、本規約に従うことを条件として、お客様に対して本アプリを個人的・非商業的目的で使用するための、限定的・非独占的・譲渡不可能なライセンスを付与します。</span>
+          <span class="en">Subject to these Terms, the Developer grants you a limited, non-exclusive, non-transferable license to use the App for personal, non-commercial purposes.</span>
+        </p>
+      </div>
+
+      <!-- 3. 禁止事項 -->
+      <div class="doc-card">
+        <h2>
+          <span class="ja">3. 禁止事項</span>
+          <span class="en">3. Prohibited Activities</span>
+        </h2>
+        <p>
+          <span class="ja">以下の行為を禁止します。</span>
+          <span class="en">The following activities are prohibited:</span>
+        </p>
+        <ul>
+          <li>
+            <span class="ja">本アプリのリバースエンジニアリング・逆コンパイル・改ざん</span>
+            <span class="en">Reverse engineering, decompiling, or modifying the App</span>
+          </li>
+          <li>
+            <span class="ja">本アプリを商業目的で再配布・販売すること</span>
+            <span class="en">Redistributing or selling the App for commercial purposes</span>
+          </li>
+          <li>
+            <span class="ja">本アプリを違法な目的または他者の権利を侵害する目的で使用すること</span>
+            <span class="en">Using the App for illegal purposes or in ways that infringe the rights of others</span>
+          </li>
+          <li>
+            <span class="ja">本アプリの動作を妨害・阻害するいかなる行為</span>
+            <span class="en">Any action that interferes with or disrupts the App's operation</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 4. 知的財産権 -->
+      <div class="doc-card">
+        <h2>
+          <span class="ja">4. 知的財産権</span>
+          <span class="en">4. Intellectual Property</span>
+        </h2>
+        <p>
+          <span class="ja">本アプリおよびそのすべてのコンテンツ（デザイン・テキスト・グラフィック・コード等）に関する著作権その他の知的財産権は、当開発者に帰属します。本規約は、これらの権利を譲渡するものではありません。</span>
+          <span class="en">All intellectual property rights in the App and its contents (design, text, graphics, code, etc.) belong to the Developer. These Terms do not transfer any such rights to you.</span>
+        </p>
+      </div>
+
+      <!-- 5. 免責事項 -->
+      <div class="doc-card">
+        <h2>
+          <span class="ja">5. 免責事項</span>
+          <span class="en">5. Disclaimer of Warranties</span>
+        </h2>
+        <p>
+          <span class="ja">本アプリは「現状有姿」で提供されます。当開発者は、本アプリの正確性・完全性・特定目的への適合性について、明示または黙示を問わず、いかなる保証もしません。</span>
+          <span class="en">The App is provided "as is." The Developer makes no warranties, express or implied, regarding the accuracy, completeness, or fitness for a particular purpose of the App.</span>
+        </p>
+        <p>
+          <span class="ja">アロナビ (AroNavi) が提供するルート情報は参考情報です。実際の移動の安全については、ご自身の判断と責任においてご利用ください。</span>
+          <span class="en">Route information provided by AroNavi is for reference only. Please exercise your own judgment and responsibility for the safety of actual travel.</span>
+        </p>
+      </div>
+
+      <!-- 6. 責任の制限 -->
+      <div class="doc-card">
+        <h2>
+          <span class="ja">6. 責任の制限</span>
+          <span class="en">6. Limitation of Liability</span>
+        </h2>
+        <p>
+          <span class="ja">当開発者は、本アプリの使用または使用不能に起因するいかなる損害（データの損失、利益の損失、業務の中断等を含む）についても、その原因がいかなるものであれ、責任を負いません。</span>
+          <span class="en">To the maximum extent permitted by applicable law, the Developer shall not be liable for any damages arising from the use of or inability to use the App, including but not limited to data loss, loss of profits, or business interruption.</span>
+        </p>
+      </div>
+
+      <!-- 7. App Store 利用規約 -->
+      <div class="doc-card">
+        <h2>
+          <span class="ja">7. App Store 利用規約</span>
+          <span class="en">7. App Store Terms</span>
+        </h2>
+        <p>
+          <span class="ja">本アプリは Apple App Store を通じて配布されます。本アプリのご利用には、Apple のメディアサービス利用規約（<a href="https://www.apple.com/legal/internet-services/itunes/" target="_blank" rel="noopener">apple.com/legal/internet-services/itunes</a>）も適用されます。</span>
+          <span class="en">The App is distributed through the Apple App Store. Apple's Media Services Terms and Conditions (<a href="https://www.apple.com/legal/internet-services/itunes/" target="_blank" rel="noopener">apple.com/legal/internet-services/itunes</a>) also apply to your use of the App.</span>
+        </p>
+      </div>
+
+      <!-- 8. 規約の変更 -->
+      <div class="doc-card">
+        <h2>
+          <span class="ja">8. 規約の変更</span>
+          <span class="en">8. Changes to These Terms</span>
+        </h2>
+        <p>
+          <span class="ja">当開発者は本規約を随時変更できるものとします。変更後は本ページに掲載し、最終更新日を更新します。重要な変更がある場合はアプリ内またはウェブサイトにてお知らせします。</span>
+          <span class="en">The Developer may update these Terms at any time. Updates will be posted on this page with a revised date. For material changes, we will notify you through the App or website.</span>
+        </p>
+      </div>
+
+      <!-- 9. 準拠法・管轄裁判所 -->
+      <div class="doc-card">
+        <h2>
+          <span class="ja">9. 準拠法・管轄裁判所</span>
+          <span class="en">9. Governing Law &amp; Jurisdiction</span>
+        </h2>
+        <p>
+          <span class="ja">本規約は日本法に準拠し、本規約に関する紛争については、東京地方裁判所を第一審の専属的合意管轄裁判所とします。</span>
+          <span class="en">These Terms shall be governed by and construed in accordance with the laws of Japan. Any disputes shall be subject to the exclusive jurisdiction of the Tokyo District Court as the court of first instance.</span>
+        </p>
+      </div>
+
+      <!-- 10. お問い合わせ -->
+      <div class="doc-card">
+        <h2>
+          <span class="ja">10. お問い合わせ</span>
+          <span class="en">10. Contact</span>
+        </h2>
+        <p>
+          <span class="ja">本規約に関するご質問は、下記までお問い合わせください。</span>
+          <span class="en">For questions about these Terms, please contact us.</span>
+        </p>
+        <p>
+          <strong>Regenbogen-Lab</strong><br>
+          <a href="mailto:info@regenbogen-lab.com">info@regenbogen-lab.com</a>
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Regenbogen-Lab. All rights reserved.</p>
+      <p style="margin-top:8px;">
+        <a href="index.html">
+          <span class="ja">トップページ</span>
+          <span class="en">Home</span>
+        </a>
+        &nbsp;·&nbsp;
+        <a href="privacy.html">
+          <span class="ja">プライバシーポリシー</span>
+          <span class="en">Privacy Policy</span>
+        </a>
+        &nbsp;·&nbsp;
+        <a href="terms.html">
+          <span class="ja">利用規約</span>
+          <span class="en">Terms of Use</span>
+        </a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function setLang(lang) {
+      document.body.className = 'lang-' + lang;
+      document.documentElement.lang = lang;
+      document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      try { localStorage.setItem('rl_lang', lang); } catch(e) {}
+    }
+    (function () {
+      var saved;
+      try { saved = localStorage.getItem('rl_lang'); } catch(e) {}
+      if (saved === 'en') { setLang('en'); return; }
+      if (!saved && navigator.language && !navigator.language.startsWith('ja')) {
+        setLang('en');
+      }
+    })();
+  </script>
+</body>
+</html>

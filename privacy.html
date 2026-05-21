@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>プライバシーポリシー / Privacy Policy – Regenbogen-Lab</title>
+  <style>
+    :root {
+      --primary:    #0071E3;
+      --bg:         #F5F5F7;
+      --surface:    #FFFFFF;
+      --text:       #1D1D1F;
+      --text-sub:   #6E6E73;
+      --border:     #D2D2D7;
+      --radius:     18px;
+      --shadow:     0 4px 24px rgba(0,0,0,.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:      #000000;
+        --surface: #1C1C1E;
+        --text:    #F5F5F7;
+        --text-sub:#98989D;
+        --border:  #38383A;
+        --shadow:  0 4px 24px rgba(0,0,0,.5);
+      }
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue',
+                   'Hiragino Sans', 'Noto Sans JP', 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+    a { color:var(--primary); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .container { max-width:760px; margin:0 auto; padding:0 24px; }
+    .lang-en .ja { display:none; }
+    .lang-ja .en { display:none; }
+
+    /* Language bar */
+    .lang-bar {
+      position:sticky; top:0; z-index:100;
+      background: rgba(245,245,247,.85);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    @media (prefers-color-scheme: dark) {
+      .lang-bar { background: rgba(0,0,0,.85); }
+    }
+    .lang-bar-inner {
+      display:flex; align-items:center; justify-content:space-between;
+      height:44px;
+    }
+    .back-link { font-size:.82rem; color:var(--text-sub); }
+    .back-link:hover { color:var(--primary); text-decoration:none; }
+    .lang-switch {
+      display:flex; gap:4px;
+      background: var(--border);
+      border-radius:8px; padding:3px;
+    }
+    .lang-switch button {
+      border:none; cursor:pointer;
+      background:transparent; color:var(--text-sub);
+      font-size:.8rem; font-weight:600; letter-spacing:.04em;
+      padding:3px 12px; border-radius:6px;
+      transition: all .2s;
+    }
+    .lang-switch button.active {
+      background: var(--surface); color:var(--text);
+      box-shadow: 0 1px 4px rgba(0,0,0,.15);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0F2027, #203A43, #2C5364);
+      color:#fff; text-align:center;
+      padding:64px 24px 48px;
+    }
+    .hero h1 { font-size:clamp(1.6rem,5vw,2.4rem); font-weight:800; margin-bottom:8px; }
+    .hero .meta { font-size:.9rem; opacity:.75; }
+
+    /* Document body */
+    .doc { padding:48px 0 64px; }
+    .doc-card {
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:36px 32px;
+      box-shadow:var(--shadow);
+      margin-bottom:24px;
+    }
+    .doc-card h2 {
+      font-size:1.15rem; font-weight:700;
+      color:var(--primary);
+      margin-bottom:14px;
+      padding-bottom:10px;
+      border-bottom:1px solid var(--border);
+    }
+    .doc-card p { font-size:.92rem; color:var(--text-sub); margin-bottom:10px; }
+    .doc-card p:last-child { margin-bottom:0; }
+    .doc-card ul {
+      padding-left:20px; margin-top:6px; margin-bottom:10px;
+    }
+    .doc-card li { font-size:.92rem; color:var(--text-sub); margin-bottom:6px; }
+    .doc-card strong { color:var(--text); }
+
+    /* Footer */
+    footer {
+      border-top:1px solid var(--border);
+      padding:32px 24px; text-align:center;
+      font-size:.82rem; color:var(--text-sub);
+    }
+    footer a { color:var(--text-sub); }
+    footer a:hover { color:var(--primary); }
+
+    @media (max-width:520px) {
+      .doc-card { padding:24px 18px; }
+    }
+  </style>
+</head>
+<body class="lang-ja">
+
+  <!-- Language Bar -->
+  <div class="lang-bar">
+    <div class="container lang-bar-inner">
+      <a class="back-link" href="index.html">← <span class="ja">トップへ戻る</span><span class="en">Back to Top</span></a>
+      <div class="lang-switch">
+        <button id="btn-ja" class="active" onclick="setLang('ja')">日本語</button>
+        <button id="btn-en"               onclick="setLang('en')">English</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>
+      <span class="ja">プライバシーポリシー</span>
+      <span class="en">Privacy Policy</span>
+    </h1>
+    <p class="meta">
+      <span class="ja">最終更新日：2026年5月21日 ／ Regenbogen-Lab</span>
+      <span class="en">Last updated: May 21, 2026 ／ Regenbogen-Lab</span>
+    </p>
+  </div>
+
+  <!-- Document -->
+  <main class="doc">
+    <div class="container">
+
+      <!-- 1. はじめに -->
+      <div class="doc-card">
+        <h2>
+          <span class="ja">1. はじめに</span>
+          <span class="en">1. Introduction</span>
+        </h2>
+        <p>
+          <span class="ja">Regenbogen-Lab（以下「当開発者」）は、提供する iOS アプリ（以下「本アプリ」）におけるユーザーの個人情報の取り扱いについて、以下のとおりプライバシーポリシーを定めます。</span>
+          <span class="en">Regenbogen-Lab ("Developer") has established the following Privacy Policy regarding the handling of user personal information in the iOS apps we provide ("App").</span>
+        </p>
+      </div>
+
+      <!-- 2. 収集する情報 -->
+      <div class="doc-card">
+        <h2>
+          <span class="ja">2. 収集する情報</span>
+          <span class="en">2. Information We Collect</span>
+        </h2>
+
+        <p><strong><span class="ja">■ アロナビ (AroNavi)</span><span class="en">■ AroNavi</span></strong></p>
+        <ul>
+          <li>
+            <span class="ja"><strong>位置情報：</strong>ルート提案・現在地表示の目的で使用します。位置情報はデバイス上でのみ処理され、外部サーバーへ送信されません。</span>
+            <span class="en"><strong>Location data:</strong> Used solely for route suggestions and current-location display. Location is processed on-device only and never transmitted to external servers.</span>
+          </li>
+          <li>
+            <span class="ja"><strong>Apple Watch 連携データ：</strong>ナビゲーション情報の同期のみに使用します。</span>
+            <span class="en"><strong>Apple Watch connectivity data:</strong> Used only to sync navigation information between iPhone and Apple Watch.</span>
+          </li>
+        </ul>
+
+        <p><strong><span class="ja">■ Scrappy</span><span class="en">■ Scrappy</span></strong></p>
+        <ul>
+          <li>
+            <span class="ja"><strong>ユーザー作成コンテンツ：</strong>テキスト・画像・URL などユーザーが保存したデータは、デバイス内または iCloud（設定した場合）にのみ保存されます。当開発者はこれらのデータにアクセスしません。</span>
+            <span class="en"><strong>User-created content:</strong> Text, images, URLs, and other saved data are stored solely on-device or in iCloud (if configured). The Developer does not access this data.</span>
+          </li>
+        </ul>
+
+        <p>
+          <span class="ja">本アプリはいずれも、ユーザーを識別する個人情報（氏名・メールアドレス等）を独自に収集・保存しません。</span>
+          <span class="en">None of our apps independently collect or store personally identifiable information (such as names or email addresses).</span>
+        </p>
+      </div>
+
+      <!-- 3. 情報の利用目的 -->
+      <div class="doc-card">
+        <h2>
+          <span class="ja">3. 情報の利用目的</span>
+          <span class="en">3. How We Use Information</span>
+        </h2>
+        <p>
+          <span class="ja">収集する情報は、アプリの機能提供のみを目的として使用します。第三者への販売・提供は行いません。</span>
+          <span class="en">Any information collected is used solely to provide app functionality. We do not sell or share it with third parties.</span>
+        </p>
+      </div>
+
+      <!-- 4. 第三者サービス -->
+      <div class="doc-card">
+        <h2>
+          <span class="ja">4. 第三者サービス</span>
+          <span class="en">4. Third-Party Services</span>
+        </h2>
+        <p>
+          <span class="ja">本アプリは Apple の標準フレームワーク（MapKit・CloudKit・WatchConnectivity 等）を利用しています。これらのサービスについては、Apple のプライバシーポリシー（<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">apple.com/legal/privacy</a>）をご参照ください。</span>
+          <span class="en">Our apps use Apple's standard frameworks (MapKit, CloudKit, WatchConnectivity, etc.). For these services, please refer to Apple's Privacy Policy at <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">apple.com/legal/privacy</a>.</span>
+        </p>
+        <p>
+          <span class="ja">現時点で広告 SDK・アナリティクス SDK 等の第三者 SDK は組み込んでいません。</span>
+          <span class="en">We do not currently integrate any third-party advertising or analytics SDKs.</span>
+        </p>
+      </div>
+
+      <!-- 5. データの保存と削除 -->
+      <div class="doc-card">
+        <h2>
+          <span class="ja">5. データの保存と削除</span>
+          <span class="en">5. Data Retention &amp; Deletion</span>
+        </h2>
+        <p>
+          <span class="ja">アプリ内のデータはデバイス上に保存されます。アプリを削除することで、デバイス内のすべてのデータが削除されます。iCloud に同期している場合は、iCloud の設定から削除してください。</span>
+          <span class="en">All app data is stored on your device. Deleting the app removes all on-device data. If you have iCloud sync enabled, please delete the data from your iCloud settings.</span>
+        </p>
+      </div>
+
+      <!-- 6. お子様のプライバシー -->
+      <div class="doc-card">
+        <h2>
+          <span class="ja">6. お子様のプライバシー</span>
+          <span class="en">6. Children's Privacy</span>
+        </h2>
+        <p>
+          <span class="ja">本アプリは13歳未満のお子様を対象としておらず、13歳未満の方から意図的に個人情報を収集することはありません。</span>
+          <span class="en">Our apps are not directed at children under 13. We do not knowingly collect personal information from children under 13.</span>
+        </p>
+      </div>
+
+      <!-- 7. プライバシーポリシーの変更 -->
+      <div class="doc-card">
+        <h2>
+          <span class="ja">7. プライバシーポリシーの変更</span>
+          <span class="en">7. Changes to This Policy</span>
+        </h2>
+        <p>
+          <span class="ja">当開発者は、法令の変更やアプリの機能追加に伴い、本ポリシーを改定することがあります。変更後は本ページに掲載し、最終更新日を更新します。</span>
+          <span class="en">The Developer may update this policy in response to legal changes or new app features. Changes will be posted on this page with an updated date.</span>
+        </p>
+      </div>
+
+      <!-- 8. お問い合わせ -->
+      <div class="doc-card">
+        <h2>
+          <span class="ja">8. お問い合わせ</span>
+          <span class="en">8. Contact</span>
+        </h2>
+        <p>
+          <span class="ja">本ポリシーに関するご質問は、下記までお問い合わせください。</span>
+          <span class="en">For questions about this policy, please contact us.</span>
+        </p>
+        <p>
+          <strong>Regenbogen-Lab</strong><br>
+          <a href="mailto:info@regenbogen-lab.com">info@regenbogen-lab.com</a>
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Regenbogen-Lab. All rights reserved.</p>
+      <p style="margin-top:8px;">
+        <a href="index.html">
+          <span class="ja">トップページ</span>
+          <span class="en">Home</span>
+        </a>
+        &nbsp;·&nbsp;
+        <a href="privacy.html">
+          <span class="ja">プライバシーポリシー</span>
+          <span class="en">Privacy Policy</span>
+        </a>
+        &nbsp;·&nbsp;
+        <a href="terms.html">
+          <span class="ja">利用規約</span>
+          <span class="en">Terms of Use</span>
+        </a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function setLang(lang) {
+      document.body.className = 'lang-' + lang;
+      document.documentElement.lang = lang;
+      document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      try { localStorage.setItem('rl_lang', lang); } catch(e) {}
+    }
+    (function () {
+      var saved;
+      try { saved = localStorage.getItem('rl_lang'); } catch(e) {}
+      if (saved === 'en') { setLang('en'); return; }
+      if (!saved && navigator.language && !navigator.language.startsWith('ja')) {
+        setLang('en');
+      }
+    })();
+  </script>
+</body>
+</html>
